@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "tool_name": "DeDup",
+    "version": "0.13.0",
+    "sample_name": "stack_test.bam"
+  },
+  "metrics": {
+    "total_reads": 20,
+    "mapped_reads": 20,
+    "merged_removed": 3,
+    "forward_removed": 1,
+    "total_removed": 5,
+    "reverse_removed": 1,
+    "dup_rate": "0.25",
+    "clusterfactor": "1.33"
+  }
+}

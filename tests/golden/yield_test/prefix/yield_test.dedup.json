@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "tool_name": "DeDup",
+    "version": "0.13.0",
+    "sample_name": "yield_test.bam"
+  },
+  "metrics": {
+    "total_reads": 229,
+    "mapped_reads": 229,
+    "merged_removed": 183,
+    "forward_removed": 19,
+    "total_removed": 206,
+    "reverse_removed": 4,
+    "dup_rate": "0.9",
+    "clusterfactor": "9.96"
+  }
+}

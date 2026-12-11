@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "tool_name": "DeDup",
+    "version": "0.13.0",
+    "sample_name": "issue20_cluster_factor.sam"
+  },
+  "metrics": {
+    "total_reads": 100,
+    "mapped_reads": 100,
+    "merged_removed": 99,
+    "forward_removed": 0,
+    "total_removed": 99,
+    "reverse_removed": 0,
+    "dup_rate": "0.99",
+    "clusterfactor": "100"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "tool_name": "DeDup",
+    "version": "0.13.0",
+    "sample_name": "issue19_unmerged_bridges_merged.sam"
+  },
+  "metrics": {
+    "total_reads": 3,
+    "mapped_reads": 3,
+    "merged_removed": 0,
+    "forward_removed": 1,
+    "total_removed": 1,
+    "reverse_removed": 0,
+    "dup_rate": "0.33",
+    "clusterfactor": "1.5"
+  }
+}

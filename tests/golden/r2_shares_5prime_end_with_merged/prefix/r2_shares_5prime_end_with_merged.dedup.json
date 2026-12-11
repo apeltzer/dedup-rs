@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "tool_name": "DeDup",
+    "version": "0.13.0",
+    "sample_name": "r2_shares_5prime_end_with_merged.sam"
+  },
+  "metrics": {
+    "total_reads": 2,
+    "mapped_reads": 2,
+    "merged_removed": 0,
+    "forward_removed": 0,
+    "total_removed": 1,
+    "reverse_removed": 1,
+    "dup_rate": "0.5",
+    "clusterfactor": "2"
+  }
+}

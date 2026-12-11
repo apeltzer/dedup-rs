@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "tool_name": "DeDup",
+    "version": "0.13.0",
+    "sample_name": "queueOrOutput_test_trigger_checkForDuplication_only_f.bam"
+  },
+  "metrics": {
+    "total_reads": 4,
+    "mapped_reads": 4,
+    "merged_removed": 1,
+    "forward_removed": 0,
+    "total_removed": 1,
+    "reverse_removed": 0,
+    "dup_rate": "0.25",
+    "clusterfactor": "1.33"
+  }
+}

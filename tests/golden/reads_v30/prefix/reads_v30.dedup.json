@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "tool_name": "DeDup",
+    "version": "0.13.0",
+    "sample_name": "reads_v30.cram"
+  },
+  "metrics": {
+    "total_reads": 15,
+    "mapped_reads": 13,
+    "merged_removed": 3,
+    "forward_removed": 1,
+    "total_removed": 7,
+    "reverse_removed": 3,
+    "dup_rate": "0.54",
+    "clusterfactor": "2.17"
+  }
+}
