@@ -63,7 +63,9 @@ jobs:
             test: true
           - target: x86_64-apple-darwin # cross-built on Apple Silicon
             test: false
-    runs-on: macos-14
+    runs-on: macos-latest
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0" # the binaries run on macOS 11 and newer
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

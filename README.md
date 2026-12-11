@@ -34,7 +34,8 @@ dedup-rs-1.0.0-x86_64-unknown-linux-gnu/dedup-rs --version
 ```
 
 The Linux binaries need glibc 2.28 or newer: RHEL or Rocky Linux 8, Debian 10, Ubuntu 20.04 and
-later. On macOS, a binary downloaded with a browser has to be allowed first:
+later. The macOS binaries need macOS 11 or newer. A binary downloaded with a browser has to be
+allowed first:
 `xattr -d com.apple.quarantine dedup-rs`.
 
 ### From source
