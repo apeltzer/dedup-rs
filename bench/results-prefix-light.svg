@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" width="860" height="560" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Wall time of DeDup and dedup-rs per dataset, prefix mode">
+<rect width="860" height="560" rx="12" fill="#ffffff"/>
+<text x="24" y="36" font-size="18" font-weight="600" fill="#191919">Wall time per dataset, prefix mode</text>
+<text x="24" y="58" font-size="13" fill="#666666">Seconds, fastest of 3 runs; lower is better</text>
+<rect x="24" y="72" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42" y="82.5" font-size="13" fill="#666666">DeDup 0.13.0 (Java)</text>
+<rect x="202.8" y="72" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="220.8" y="82.5" font-size="13" fill="#666666">dedup-rs, 1 thread</text>
+<rect x="374.4" y="72" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="392.4" y="82.5" font-size="13" fill="#666666">dedup-rs, 4 threads</text>
+<line x1="150.0" y1="90" x2="150.0" y2="522" stroke="#c2c2c2" stroke-width="1"/>
+<text x="150.0" y="540" font-size="12" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">0 s</text>
+<line x1="282.0" y1="90" x2="282.0" y2="522" stroke="#e7e7e7" stroke-width="1"/>
+<text x="282.0" y="540" font-size="12" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">2 s</text>
+<line x1="414.0" y1="90" x2="414.0" y2="522" stroke="#e7e7e7" stroke-width="1"/>
+<text x="414.0" y="540" font-size="12" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">4 s</text>
+<line x1="546.0" y1="90" x2="546.0" y2="522" stroke="#e7e7e7" stroke-width="1"/>
+<text x="546.0" y="540" font-size="12" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">6 s</text>
+<line x1="678.0" y1="90" x2="678.0" y2="522" stroke="#e7e7e7" stroke-width="1"/>
+<text x="678.0" y="540" font-size="12" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">8 s</text>
+<line x1="810.0" y1="90" x2="810.0" y2="522" stroke="#e7e7e7" stroke-width="1"/>
+<text x="810.0" y="540" font-size="12" fill="#666666" text-anchor="middle" style="font-variant-numeric: tabular-nums">10 s</text>
+<text x="136" y="120.5" font-size="13" fill="#191919" text-anchor="end">shotgun_1M</text>
+<path d="M150.0,96.0 H223.2 Q227.2,96.0 227.2,100.0 V104.0 Q227.2,108.0 223.2,108.0 H150.0 Z" fill="#257de0"/>
+<text x="233.2" y="106.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">1.17</text>
+<path d="M150.0,110.0 H184.9 Q188.9,110.0 188.9,114.0 V118.0 Q188.9,122.0 184.9,122.0 H150.0 Z" fill="#f47230"/>
+<text x="194.9" y="120.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.59</text>
+<path d="M150.0,124.0 H163.2 Q167.2,124.0 167.2,128.0 V132.0 Q167.2,136.0 163.2,136.0 H150.0 Z" fill="#00b894"/>
+<text x="173.2" y="134.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.26</text>
+<text x="136" y="180.5" font-size="13" fill="#191919" text-anchor="end">shotgun_10M</text>
+<path d="M150.0,156.0 H736.7 Q740.7,156.0 740.7,160.0 V164.0 Q740.7,168.0 736.7,168.0 H150.0 Z" fill="#257de0"/>
+<text x="746.7" y="166.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">8.95</text>
+<path d="M150.0,170.0 H521.5 Q525.5,170.0 525.5,174.0 V178.0 Q525.5,182.0 521.5,182.0 H150.0 Z" fill="#f47230"/>
+<text x="531.5" y="180.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">5.69</text>
+<path d="M150.0,184.0 H294.5 Q298.5,184.0 298.5,188.0 V192.0 Q298.5,196.0 294.5,196.0 H150.0 Z" fill="#00b894"/>
+<text x="304.5" y="194.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">2.25</text>
+<text x="136" y="240.5" font-size="13" fill="#191919" text-anchor="end">deep_2M</text>
+<path d="M150.0,216.0 H301.8 Q305.8,216.0 305.8,220.0 V224.0 Q305.8,228.0 301.8,228.0 H150.0 Z" fill="#257de0"/>
+<text x="311.8" y="226.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">2.36</text>
+<path d="M150.0,230.0 H219.9 Q223.9,230.0 223.9,234.0 V238.0 Q223.9,242.0 219.9,242.0 H150.0 Z" fill="#f47230"/>
+<text x="229.9" y="240.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">1.12</text>
+<path d="M150.0,244.0 H183.0 Q187.0,244.0 187.0,248.0 V252.0 Q187.0,256.0 183.0,256.0 H150.0 Z" fill="#00b894"/>
+<text x="193.0" y="254.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.56</text>
+<text x="136" y="300.5" font-size="13" fill="#191919" text-anchor="end">mito_1M</text>
+<path d="M150.0,276.0 H273.4 Q277.4,276.0 277.4,280.0 V284.0 Q277.4,288.0 273.4,288.0 H150.0 Z" fill="#257de0"/>
+<text x="283.4" y="286.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">1.93</text>
+<path d="M150.0,290.0 H181.6 Q185.6,290.0 185.6,294.0 V298.0 Q185.6,302.0 181.6,302.0 H150.0 Z" fill="#f47230"/>
+<text x="191.6" y="300.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.54</text>
+<path d="M150.0,304.0 H166.5 Q170.5,304.0 170.5,308.0 V312.0 Q170.5,316.0 166.5,316.0 H150.0 Z" fill="#00b894"/>
+<text x="176.5" y="314.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.31</text>
+<text x="136" y="360.5" font-size="13" fill="#191919" text-anchor="end">pileup_1M</text>
+<path d="M150.0,336.0 H229.2 Q233.2,336.0 233.2,340.0 V344.0 Q233.2,348.0 229.2,348.0 H150.0 Z" fill="#257de0"/>
+<text x="239.2" y="346.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">1.26</text>
+<path d="M150.0,350.0 H185.6 Q189.6,350.0 189.6,354.0 V358.0 Q189.6,362.0 185.6,362.0 H150.0 Z" fill="#f47230"/>
+<text x="195.6" y="360.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.60</text>
+<path d="M150.0,364.0 H163.2 Q167.2,364.0 167.2,368.0 V372.0 Q167.2,376.0 163.2,376.0 H150.0 Z" fill="#00b894"/>
+<text x="173.2" y="374.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.26</text>
+<text x="136" y="420.5" font-size="13" fill="#191919" text-anchor="end">pileup_lowdup_1M</text>
+<path d="M150.0,396.0 H238.4 Q242.4,396.0 242.4,400.0 V404.0 Q242.4,408.0 238.4,408.0 H150.0 Z" fill="#257de0"/>
+<text x="248.4" y="406.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">1.40</text>
+<path d="M150.0,410.0 H204.1 Q208.1,410.0 208.1,414.0 V418.0 Q208.1,422.0 204.1,422.0 H150.0 Z" fill="#f47230"/>
+<text x="214.1" y="420.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.88</text>
+<path d="M150.0,424.0 H164.5 Q168.5,424.0 168.5,428.0 V432.0 Q168.5,436.0 164.5,436.0 H150.0 Z" fill="#00b894"/>
+<text x="174.5" y="434.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.28</text>
+<text x="136" y="480.5" font-size="13" fill="#191919" text-anchor="end">unmerged_1M</text>
+<path d="M150.0,456.0 H223.9 Q227.9,456.0 227.9,460.0 V464.0 Q227.9,468.0 223.9,468.0 H150.0 Z" fill="#257de0"/>
+<text x="233.9" y="466.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">1.18</text>
+<path d="M150.0,470.0 H186.3 Q190.3,470.0 190.3,474.0 V478.0 Q190.3,482.0 186.3,482.0 H150.0 Z" fill="#f47230"/>
+<text x="196.3" y="480.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.61</text>
+<path d="M150.0,484.0 H163.2 Q167.2,484.0 167.2,488.0 V492.0 Q167.2,496.0 163.2,496.0 H150.0 Z" fill="#00b894"/>
+<text x="173.2" y="494.0" font-size="11" fill="#666666" style="font-variant-numeric: tabular-nums">0.26</text>
+</svg>
