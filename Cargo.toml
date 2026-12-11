@@ -1,0 +1,23 @@
+[package]
+name = "dedup-rs"
+version = "0.1.0"
+edition = "2021"
+description = "Merged-read aware PCR duplicate removal for ancient DNA: a Rust port of DeDup"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/apeltzer/dedup-rs"
+readme = "README.md"
+keywords = ["bioinformatics", "ancient-dna", "bam", "duplicates", "deduplication"]
+categories = ["science", "command-line-utilities"]
+
+[[bin]]
+name = "dedup-rs"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+rust-htslib = { version = "1.0.2", default-features = false, features = ["bzip2", "lzma", "libdeflate"] }
+serde_json = "1.0.157"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
