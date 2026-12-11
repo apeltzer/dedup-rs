@@ -24,7 +24,22 @@ pairs, which show both ends of their molecule. It is a Rust port of
 
 ## Install
 
-Build from source with [Rust](https://rustup.rs). The build also needs a C compiler and libclang,
+Download the binary for your system from the
+[latest release](https://github.com/apeltzer/dedup-rs/releases/latest): Linux (x86_64 or arm64)
+or macOS (Apple Silicon or Intel). For example, on Linux x86_64:
+
+```bash
+curl -sL https://github.com/apeltzer/dedup-rs/releases/download/1.0.0/dedup-rs-1.0.0-x86_64-unknown-linux-gnu.tar.gz | tar xz
+dedup-rs-1.0.0-x86_64-unknown-linux-gnu/dedup-rs --version
+```
+
+The Linux binaries need glibc 2.28 or newer: RHEL or Rocky Linux 8, Debian 10, Ubuntu 20.04 and
+later. On macOS, a binary downloaded with a browser has to be allowed first:
+`xattr -d com.apple.quarantine dedup-rs`.
+
+### From source
+
+Build with [Rust](https://rustup.rs). The build also needs a C compiler and libclang,
 because [rust-htslib](https://github.com/rust-bio/rust-htslib) compiles htslib.
 
 ```bash

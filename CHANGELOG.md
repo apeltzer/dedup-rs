@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (2026-12-11)
+## 1.0.0 (2026-12-11)
 
 First release: a port of [DeDup](https://github.com/apeltzer/DeDup) 0.13.0 to Rust.
 
@@ -12,3 +12,4 @@ First release: a port of [DeDup](https://github.com/apeltzer/DeDup) 0.13.0 to Ru
 - `-@/--threads` for BAM and CRAM compression and decompression.
 - Refuses input that is not sorted by coordinate, with the read where the order breaks.
 - Adds a `@PG` line to the output header.
+- Binaries for Linux (x86_64 and arm64, glibc 2.28 or newer) and macOS (Apple Silicon and Intel).

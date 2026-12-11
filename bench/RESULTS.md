@@ -1,13 +1,13 @@
 # Benchmark results
 
-dedup-rs 0.1.0 against DeDup 0.13.0 (Java), on simulated ancient DNA data. Measured on
+dedup-rs 1.0.0 against DeDup 0.13.0 (Java), on simulated ancient DNA data. Measured on
 2026-12-11 with `bench/run.sh`.
 
 ## Setup
 
 - **Machine:** Apple M3 Max, in Docker Desktop (Linux arm64, 16 CPUs, 23.5 GB).
 - **DeDup 0.13.0:** built from the `0.13.0` tag, run with OpenJDK 17.0.21 and `-Xmx8g`.
-- **dedup-rs 0.1.0:** release build, Rust 1.100.1, run with `-@ 1` and `-@ 4`.
+- **dedup-rs 1.0.0:** release build, Rust 1.100.1, run with `-@ 1` and `-@ 4`.
 - **Measures:** wall time and peak memory (maximum resident set size), from GNU time. Each is
   the fastest of 3 runs, with that run's memory. DeDup's times include starting the JVM and JIT
   compilation.
