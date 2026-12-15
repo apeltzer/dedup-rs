@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "tool_name": "dedup-rs",
+    "version": "1.0.0",
+    "sample_name": "flags_give_read_type.sam"
+  },
+  "metrics": {
+    "total_reads": 11,
+    "mapped_reads": 10,
+    "merged_removed": 1,
+    "forward_removed": 3,
+    "total_removed": 5,
+    "reverse_removed": 1,
+    "dup_rate": "0.5",
+    "clusterfactor": "2"
+  }
+}

@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- The read type comes from the SAM flags: a read with flag 0x1 is unmerged, read 2 if it has
+  0x80 and not 0x40, otherwise read 1; a read without 0x1 is merged. Reads merged by
+  AdapterRemoval 2 or 3, fastp or other tools no longer need AdapterRemovalFixPrefix or renaming,
+  and reads without a prefix are no longer refused.
+- An `M_`, `F_` or `R_` name prefix is now a fallback, used only for reads without 0x1. EAGER and
+  nf-core/eager map merged and unmerged reads together as single-end reads, without 0x1, so the
+  flags alone would call the unmerged reads merged. Their files give the same results as before,
+  and the same as DeDup. Unmerged reads mapped this way still need their prefix.
+- A paired read whose mate is unmapped is unmerged. Single-end reads without a prefix are
+  merged. `-m` works as before (every read is merged) and is no longer needed for reads without
+  prefixes.
+
 ## 1.0.0 (2026-12-11)
 
 First release: a port of [DeDup](https://github.com/apeltzer/DeDup) 0.13.0 to Rust.
