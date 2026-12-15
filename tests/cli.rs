@@ -211,13 +211,17 @@ fn cram_without_a_reference_is_refused() {
 }
 
 #[test]
-fn reads_without_a_prefix_are_refused() {
-    let sam = fs::read_to_string(data("tests/cases/unprefixed_reads.sam")).unwrap();
-    assert_fails(
-        piped(&sam, &[]),
-        "read 'read1' has no M_/F_/R_ prefix; use -m/--merged if all reads are merged",
-    );
-    assert!(piped(&sam, &["-m"]).status.success());
+fn reads_without_a_prefix_get_their_type_from_the_flags() {
+    let sam = fs::read_to_string(data("tests/cases/flags_give_read_type.sam")).unwrap();
+    let out = piped(&sam, &[]);
+    assert!(out.status.success());
+    let kept: Vec<String> = records(&String::from_utf8(out.stdout).unwrap())
+        .into_iter()
+        .map(|r| r.0)
+        .collect();
+    assert_eq!(kept, ["mol", "pairA", "pairA", "lone", "mol2", "se1"]);
+    let summary = String::from_utf8(out.stderr).unwrap();
+    assert!(summary.contains("Merged removed: 1\nForward removed: 3\nReverse removed: 1\n"));
 }
 
 #[test]

@@ -39,8 +39,8 @@ struct Args {
     #[arg(short, long, value_name = "DIR")]
     output: Option<PathBuf>,
 
-    /// Every read is merged: read names are not checked for M_/F_/R_ prefixes, and reads with
-    /// the same start, end and strand are duplicates
+    /// Every read is merged: read names and flags are not checked for the read type, and reads
+    /// with the same start, end and strand are duplicates
     #[arg(short, long)]
     merged: bool,
 
@@ -164,12 +164,7 @@ fn run_dedup(
             d.pass(tid, rec.pos() + 1, rec).map_err(|e| e.to_string())?;
         } else {
             s.mapped += 1;
-            let Some(kind) = Kind::from_name(rec.qname(), all_merged) else {
-                return Err(format!(
-                    "read '{}' has no M_/F_/R_ prefix; use -m/--merged if all reads are merged",
-                    String::from_utf8_lossy(rec.qname())
-                ));
-            };
+            let kind = Kind::of(rec.qname(), rec.flags(), all_merged);
             let read = Read {
                 start: rec.pos() + 1,
                 end: alignment_end(&rec),

@@ -3,15 +3,19 @@
 //! Only primary, mapped reads are deduplicated. Unmapped reads and secondary and supplementary
 //! alignments are passed through.
 //!
-//! * **Merged reads** (`M_` prefix, or every read with `-m`) show both ends of their molecule.
-//!   Merged reads with the same contig, start, end and mapped strand are one group.
-//! * **Unmerged reads** (`F_` = read 1, `R_` = read 2) show only the end of the molecule at
-//!   their 5′ end: the alignment start when mapped forward, the alignment end when mapped
-//!   reverse. An unmerged read is removed if a merged read on either strand *covers* it: for a
-//!   forward read, a merged read with the same start that ends at or after the read's end; for a
-//!   reverse read, a merged read with the same end that starts at or before the read's start.
+//! * The read type comes from the SAM flags, and for reads without flag 0x1 from an `M_`, `F_`
+//!   or `R_` read name prefix if there is one; see [`Kind::of`].
+//! * **Merged reads** (no 0x1 and no `F_`/`R_` prefix, or every read with `-m`) show both ends
+//!   of their molecule. Merged reads with the same contig, start, end and mapped strand are one
+//!   group.
+//! * **Unmerged reads** (0x1 with 0x40 or `F_` = read 1, 0x1 with 0x80 or `R_` = read 2) show
+//!   only the end of the molecule at their 5′ end: the alignment start when mapped forward,
+//!   the alignment end when mapped reverse. An unmerged read is removed if a merged read on
+//!   either strand *covers* it: for a forward read, a merged read with the same start that ends
+//!   at or after the read's end; for a reverse read, a merged read with the same end that starts
+//!   at or before the read's start.
 //! * The other unmerged reads with the same contig, 5′ end and mapped strand are one group,
-//!   whether `F_` or `R_`.
+//!   whether read 1 or read 2.
 //! * In each group the read with the highest quality score is kept: the sum of its base
 //!   qualities plus 33 per base, as in the SAM text. Ties go to the smallest read name, then to
 //!   the read that came first.
@@ -25,18 +29,48 @@ use std::cmp::Ordering;
 use std::collections::{BTreeMap, BinaryHeap};
 use std::fmt;
 
-/// The kind of a read, from its name prefix.
+/// The kind of a read: merged, or read 1 or read 2 of a pair that could not be merged.
+///
+/// [`Kind::of`] decides it from the SAM flags and, for reads the flags cannot tell apart, the
+/// read name; see there for the rule.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Kind {
-    /// `M_`: a merged read pair, or any read with `-m`.
+    /// A merged read pair or a single-end read (no 0x1 flag), or any read with `-m`.
     Merged,
-    /// `F_`: read 1 of a pair that could not be merged.
+    /// Read 1 of a pair that could not be merged (flags 0x1 and 0x40, or `F_` without 0x1).
     Forward,
-    /// `R_`: read 2 of a pair that could not be merged.
+    /// Read 2 of a pair that could not be merged (flags 0x1 and 0x80, or `R_` without 0x1).
     Reverse,
 }
 
+/// SAM flag 0x1: the read is one of a pair (mapped as a pair, so not merged).
+pub const FLAG_PAIRED: u16 = 0x1;
+/// SAM flag 0x40: the first read of the pair.
+pub const FLAG_READ1: u16 = 0x40;
+/// SAM flag 0x80: the second read of the pair.
+pub const FLAG_READ2: u16 = 0x80;
+
 impl Kind {
+    /// The kind of a read with this name and these SAM flags:
+    ///
+    /// 1. With `-m` (`all_merged`), every read is merged.
+    /// 2. A read with flag 0x1 was mapped as one read of a pair, so it is unmerged; the flags
+    ///    give read 1 or read 2 ([`Kind::from_flags`]), whatever the name.
+    /// 3. A read without 0x1 is merged, or single-end, or an unmerged read mapped on its own.
+    ///    The flags cannot tell these apart, so an `M_`, `F_` or `R_` name prefix decides.
+    ///    EAGER and nf-core/eager write these prefixes, and map merged and unmerged reads
+    ///    together as single-end reads, without 0x1.
+    /// 4. A read without 0x1 and without a prefix is merged.
+    pub fn of(name: &[u8], flags: u16, all_merged: bool) -> Kind {
+        if all_merged {
+            Kind::Merged
+        } else if flags & FLAG_PAIRED != 0 {
+            Kind::from_flags(flags)
+        } else {
+            Kind::from_name(name, false).unwrap_or(Kind::Merged)
+        }
+    }
+
     /// The kind of a read with this name, or `None` if it has no `M_`, `F_` or `R_` prefix.
     pub fn from_name(name: &[u8], all_merged: bool) -> Option<Kind> {
         if all_merged {
@@ -47,6 +81,21 @@ impl Kind {
             Some(b"F_") => Some(Kind::Forward),
             Some(b"R_") => Some(Kind::Reverse),
             _ => None,
+        }
+    }
+
+    /// The kind of a read from its SAM flags. A read without flag 0x1 is merged: a merged pair,
+    /// or a single-end read, which shows both ends of its molecule as far as dedup-rs can tell.
+    /// A read with 0x1 is unmerged, also when its mate is unmapped: read 2 if it has 0x80 and
+    /// not 0x40, otherwise read 1. Read 1 and read 2 follow the same rules; the kind only
+    /// decides which count a removed read adds to.
+    pub fn from_flags(flags: u16) -> Kind {
+        if flags & FLAG_PAIRED == 0 {
+            Kind::Merged
+        } else if flags & (FLAG_READ1 | FLAG_READ2) == FLAG_READ2 {
+            Kind::Reverse
+        } else {
+            Kind::Forward
         }
     }
 }
@@ -610,6 +659,85 @@ mod tests {
         let mut d = Deduper::new(true, false);
         d.unplaced("M_u".to_string());
         assert!(d.push(0, r(1)).is_err());
+    }
+
+    #[test]
+    fn read_type_from_flags() {
+        // no 0x1: a merged read, or a single-end read, on either strand
+        assert_eq!(Kind::from_flags(0), Kind::Merged);
+        assert_eq!(Kind::from_flags(16), Kind::Merged);
+        // 0x1 with 0x40 or 0x80: read 1 or read 2, whether or not the pair is proper
+        assert_eq!(Kind::from_flags(1 | 0x40), Kind::Forward);
+        assert_eq!(Kind::from_flags(1 | 2 | 32 | 0x40), Kind::Forward);
+        assert_eq!(Kind::from_flags(1 | 2 | 16 | 0x80), Kind::Reverse);
+        // mate unmapped (0x8): still an unmerged read
+        assert_eq!(Kind::from_flags(1 | 8 | 0x40), Kind::Forward);
+        assert_eq!(Kind::from_flags(1 | 8 | 16 | 0x80), Kind::Reverse);
+        // 0x1 without a clear read 1 or read 2: unmerged, counted as read 1
+        assert_eq!(Kind::from_flags(1), Kind::Forward);
+        assert_eq!(Kind::from_flags(1 | 0x40 | 0x80), Kind::Forward);
+        // 0x40 or 0x80 without 0x1 do not make a read unmerged
+        assert_eq!(Kind::from_flags(0x40), Kind::Merged);
+    }
+
+    #[test]
+    fn a_name_prefix_decides_only_without_flag_0x1() {
+        // without 0x1 the flags cannot tell merged from unmerged: the prefix decides. EAGER maps
+        // merged and unmerged reads together as single-end reads, without 0x1.
+        assert_eq!(Kind::of(b"F_read", 0, false), Kind::Forward);
+        assert_eq!(Kind::of(b"R_read", 16, false), Kind::Reverse);
+        assert_eq!(Kind::of(b"M_read", 0, false), Kind::Merged);
+        assert_eq!(Kind::of(b"read", 0, false), Kind::Merged);
+        assert_eq!(Kind::of(b"read", 16, false), Kind::Merged);
+        // only the first two characters count
+        assert_eq!(Kind::of(b"FX_read", 0, false), Kind::Merged);
+        assert_eq!(Kind::of(b"F", 0, false), Kind::Merged);
+        // with 0x1 the flags decide, whatever the name
+        assert_eq!(Kind::of(b"read", 1 | 0x40, false), Kind::Forward);
+        assert_eq!(Kind::of(b"read", 1 | 0x80, false), Kind::Reverse);
+        assert_eq!(Kind::of(b"F_read", 1 | 0x80, false), Kind::Reverse);
+        assert_eq!(Kind::of(b"M_read", 1 | 0x40, false), Kind::Forward);
+        // -m: every read is merged
+        assert_eq!(Kind::of(b"F_read", 0, true), Kind::Merged);
+        assert_eq!(Kind::of(b"read", 1 | 0x80, true), Kind::Merged);
+    }
+
+    #[test]
+    fn unprefixed_reads_get_their_type_from_the_flags() {
+        // (name, flags, start, end, quality per base); reverse strand from flag 0x10
+        let reads: [(&str, u16, i64, i64, i64); 8] = [
+            ("mol", 0, 100, 159, 30),
+            ("frag", 1 | 0x40, 100, 139, 40), // read 1, covered by mol
+            ("pairA/1", 1 | 2 | 32 | 0x40, 300, 339, 40),
+            ("pairB/1", 1 | 2 | 32 | 0x40, 300, 339, 20), // same 5' end as pairA/1
+            ("pairA/2", 1 | 2 | 16 | 0x80, 340, 379, 40),
+            ("pairB/2", 1 | 2 | 16 | 0x80, 345, 379, 40), // same 5' end (379) as pairA/2
+            ("se1", 16, 700, 739, 40),                    // single-end: merged
+            ("se2", 16, 700, 739, 20),
+        ];
+        let mut d = Deduper::new(true, false);
+        let mut out = Vec::new();
+        for &(name, flags, start, end, q) in &reads {
+            let read = Read {
+                start,
+                end,
+                reverse: flags & 16 != 0,
+                kind: Kind::of(name.as_bytes(), flags, false),
+                score: (q + 33) * (end - start + 1),
+                item: name.to_string(),
+            };
+            d.push(0, read).unwrap();
+            out.append(&mut d.ready);
+        }
+        d.finish();
+        out.append(&mut d.ready);
+        out.sort();
+        assert_eq!(out, ["mol", "pairA/1", "pairA/2", "se1"]);
+        let c = d.counts;
+        assert_eq!(
+            (c.removed_merged, c.removed_forward, c.removed_reverse),
+            (1, 2, 1)
+        );
     }
 
     #[test]

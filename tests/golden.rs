@@ -1,5 +1,9 @@
 //! dedup-rs against DeDup 0.13.0 (Java): the same kept records, log, histogram and JSON metrics
 //! on every test input, with and without -m. The golden outputs come from tests/golden/make.sh.
+//!
+//! Where dedup-rs differs from DeDup on purpose, tests/expected/<base>/<mode> holds the expected
+//! output instead, in the same layout. DeDup refuses reads without a M_/F_/R_ prefix; dedup-rs
+//! takes their type from the SAM flags.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -66,7 +70,12 @@ fn json(path: &Path) -> serde_json::Value {
 }
 
 fn check(base: &str, mode: &str) -> Result<(), String> {
-    let golden = root().join("tests/golden").join(base).join(mode);
+    let expected = root().join("tests/expected").join(base).join(mode);
+    let golden = if expected.is_dir() {
+        expected
+    } else {
+        root().join("tests/golden").join(base).join(mode)
+    };
     let input = find_input(base);
     let reference = root().join("tests/data/cram/ref.fa");
     let out = std::env::temp_dir().join(format!(
@@ -135,13 +144,15 @@ fn check(base: &str, mode: &str) -> Result<(), String> {
 fn same_results_as_dedup_0_13_0() {
     let mut cases = 0;
     let mut failures = Vec::new();
-    let mut bases: Vec<_> = fs::read_dir(root().join("tests/golden"))
-        .unwrap()
+    let mut bases: Vec<_> = ["tests/golden", "tests/expected"]
+        .iter()
+        .flat_map(|d| fs::read_dir(root().join(d)).unwrap())
         .filter_map(|e| e.ok())
         .filter(|e| e.path().is_dir())
         .map(|e| e.file_name().to_string_lossy().into_owned())
         .collect();
     bases.sort();
+    bases.dedup();
     for base in &bases {
         for mode in ["prefix", "merged"] {
             cases += 1;
